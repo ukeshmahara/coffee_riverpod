@@ -13,7 +13,7 @@ class StudentGridView extends StatelessWidget {
         crossAxisCount:3,
         children: [
           for (int i = 1; i<=10;i++)...{
-            SizedBox(child: Text("$i"),)
+            SizedBox(child: Text("$i",style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),),)
           }
           // Container(
           //   alignment: Alignment.center,

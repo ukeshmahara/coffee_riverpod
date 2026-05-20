@@ -88,63 +88,254 @@ class _StudentDetailsViewState extends State<StudentDetailsView> {
                   //   lstStudents.length.toString(),
                   // ); // It shows the student is successfully added
                 },
-                child: Text("Add Student"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueAccent,
+                  foregroundColor: Colors.white,
+                  elevation: 5,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                  minimumSize: Size(double.infinity, 50), 
+                ),
+                child: Text("Add Student", style: TextStyle(fontSize: 16),),
               ),
             ),
             _gap,
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () async {
-                  
-                  await Navigator.pushNamed(//this await is used to rebuilt the state when come back
-                    context,
-                    "/output",
-                    arguments: lstStudents,
-                  );
-                  setState(() {
-                    
-                  });
-                },
-                child: Text("View Student"),
-              ),
+            //Use this methode to arrange buttons or
+             Wrap(
+              spacing: 8,   // horizontal gap
+              runSpacing: 8,
+               // vertical gap
+              children: [
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width / 2) - 12,
+                  child: TextButton(
+                    onPressed: () async {
+                      await Navigator.pushNamed(context, "/output", arguments: lstStudents);
+                      setState(() {});
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.green.shade100,
+                      foregroundColor: Colors.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(color: Colors.green, width: 1.5), // border
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    child: Text("View Student"),
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width / 2) - 12,
+                  child: TextButton(
+                    onPressed: () async {
+                      await Navigator.pushNamed(context, "/card", arguments: lstStudents);
+                      setState(() {});
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.green.shade100,
+                      foregroundColor: Colors.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(color: Colors.green, width: 1.5), // border
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    child: Text("Card View"),
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width / 2) - 12,
+                  child: TextButton.icon(//===========================================================CHANGE IS HERE
+                    onPressed: () async {
+                      await Navigator.pushNamed(context, "/grid", arguments: lstStudents);
+                      setState(() {});
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.green.shade100,
+                      foregroundColor: Colors.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(color: Colors.green, width: 1.5), // border
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    icon: Icon(Icons.grid_view),
+                    label: Text("Grid View"),//ALSO IN HERE=========================================================
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width / 2) - 12,
+                  child: TextButton(
+                    onPressed: () async {
+                      await Navigator.pushNamed(context, "/stack", arguments: lstStudents);
+                      setState(() {});
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.green.shade100,
+                      foregroundColor: Colors.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(color: Colors.green, width: 1.5), // border
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    child: Text("Stack View"),
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width / 2) - 12,
+                  child: TextButton(
+                    onPressed: () async {
+                      await Navigator.pushNamed(context, "/stackLayout", arguments: lstStudents);
+                      setState(() {});
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.green.shade100,
+                      foregroundColor: Colors.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(color: Colors.green, width: 1.5), // border
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    child: Text("Stack Layout"),
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width / 2) - 12,
+                  child: TextButton(
+                    onPressed: () async {
+                      await Navigator.pushNamed(context, "/dashboard", arguments: lstStudents);
+                      setState(() {});
+                    },
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.green.shade100,
+                      foregroundColor: Colors.green,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(color: Colors.green, width: 1.5), // border
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    child: Text("Dashboard View"),
+                  ),
+                ),
+              ],
             ),
-            _gap,
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () async {
+            //Or use this methode
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: TextButton(
+            //     onPressed: () async {
                   
-                  await Navigator.pushNamed(//this await is used to rebuilt the state when come back
-                    context,
-                    "/card",
-                    arguments: lstStudents,
-                  );
-                  setState(() {
+            //       await Navigator.pushNamed(//this await is used to rebuilt the state when come back
+            //         context,
+            //         "/output",
+            //         arguments: lstStudents,
+            //       );
+            //       setState(() {
                     
-                  });
-                },
-                child: Text("card View"),
-              ),
-            ),
-            _gap,
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () async {
+            //       });
+            //     },
+            //     child: Text("View Student"),
+            //   ),
+            // ),
+            // _gap,
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: TextButton(
+            //     onPressed: () async {
                   
-                  await Navigator.pushNamed(//this await is used to rebuilt the state when come back
-                    context,
-                    "/grid",
-                    arguments: lstStudents,
-                  );
-                  setState(() {
+            //       await Navigator.pushNamed(//this await is used to rebuilt the state when come back
+            //         context,
+            //         "/card",
+            //         arguments: lstStudents,
+            //       );
+            //       setState(() {
                     
-                  });
-                },
-                child: Text("Grid View"),
-              ),
-            ),
+            //       });
+            //     },
+            //     child: Text("card View"),
+            //   ),
+            // ),
+            // _gap,
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: TextButton(
+            //     onPressed: () async {
+                  
+            //       await Navigator.pushNamed(//this await is used to rebuilt the state when come back
+            //         context,
+            //         "/grid",
+            //         arguments: lstStudents,
+            //       );
+            //       setState(() {
+                    
+            //       });
+            //     },
+            //     child: Text("Grid View"),
+            //   ),
+            // ),
+            //  _gap,
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: TextButton(
+            //     onPressed: () async {
+                  
+            //       await Navigator.pushNamed(//this await is used to rebuilt the state when come back
+            //         context,
+            //         "/stack",
+            //         arguments: lstStudents,
+            //       );
+            //       setState(() {
+                    
+            //       });
+            //     },
+            //     child: Text("Stack View"),
+            //   ),
+            // ),
+
+            //  _gap,
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: TextButton(
+            //     onPressed: () async {
+                  
+            //       await Navigator.pushNamed(//this await is used to rebuilt the state when come back
+            //         context,
+            //         "/stackLayout",
+            //         arguments: lstStudents,
+            //       );
+            //       setState(() {
+                    
+            //       });
+            //     },
+            //     child: Text("Stack View"),
+            //   ),
+            // ),
+
+            //  _gap,
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: TextButton(
+            //     onPressed: () async {
+                  
+            //       await Navigator.pushNamed(//this await is used to rebuilt the state when come back
+            //         context,
+            //         "/dashboard",
+            //         arguments: lstStudents,
+            //       );
+            //       setState(() {
+                    
+            //       });
+            //     },
+            //     child: Text("Dashboard View"),
+            //   ),
+            // ),
 
             //Display the student in list view
             lstStudents.isEmpty
