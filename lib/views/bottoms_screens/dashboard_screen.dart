@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:snackbar/views/bottoms_screens/about_screen.dart';
-import 'package:snackbar/views/bottoms_screens/cart_screen.dart';
+import 'package:snackbar/views/bottoms_screens/menu_screen.dart';
 import 'package:snackbar/views/bottoms_screens/home_screen.dart';
 import 'package:snackbar/views/bottoms_screens/profile_screen.dart';
 
-class DashbaordScreen extends StatefulWidget {
+
+class DashbaordScreen extends ConsumerStatefulWidget {
   const DashbaordScreen({super.key});
 
   @override
-  State<DashbaordScreen> createState() => _Dashbaord2ScreenState();
+  ConsumerState<DashbaordScreen> createState() => _Dashbaord2ScreenState();
 }
 
-class _Dashbaord2ScreenState extends State<DashbaordScreen> {
+class _Dashbaord2ScreenState extends ConsumerState<DashbaordScreen> {
   int _selectedIndex = 0;
 
   List<Widget> lstBottomScreen = [
     HomeScreen(),
+    MenuScreen(),
     ProfileScreen(),
-    CartScreen(),
     AboutScreen(),
   ];
 
