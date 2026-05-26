@@ -27,7 +27,7 @@ class App extends StatelessWidget {
         
         
       },
-      // home: StudentDetailsView(),
+        // home: StudentDetailsView(),
     );
   }
 }
